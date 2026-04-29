@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aura — Your digital identity. Showcase your games, music, links, and vibe.">
+  <title>Aura — Your Digital Identity</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Home Screen -->
+  <div class="home-screen" id="home-screen">
+    <img class="home-bg-layer" id="home-bg-layer" src="">
+    <video class="home-bg-video" id="home-bg-video" autoplay muted loop playsinline></video>
+    <div class="home-overlay"></div>
+    <div class="home-content">
+      <img id="home-avatar" class="home-avatar" src="">
+      <h1 class="home-name" id="home-name-display">Name</h1>
+      <p class="home-status" id="home-status-display">Status</p>
+      <button class="home-enter-btn" id="home-enter-btn">Enter Profile</button>
+    </div>
+    
+    <div class="home-promo-fab">
+      <a href="?owner" class="promo-btn">Create your own Aura ✨</a>
+    </div>
+  </div>
+
+  <img class="bg-image-layer" id="bg-image-layer" src="">
+  <video class="bg-video" id="bg-video" autoplay muted loop playsinline></video>
+
+  <!-- Top Bar -->
+  <div class="top-bar" id="top-bar">
+    <div class="top-brand">Aura.</div>
+    <button class="top-btn" id="btn-theme"><span class="btn-icon" id="theme-icon">🌙</span></button>
+    <button class="top-btn top-btn-owner" id="btn-edit"><span class="btn-icon">✏️</span> Edit</button>
+    <button class="top-btn top-btn-owner" id="btn-share"><span class="btn-icon">🔗</span> Share</button>
+  </div>
+
+  <!-- Bento Grid -->
+  <div class="bento-grid" id="bento-grid">
+    <!-- Avatar -->
+    <div class="bento-card card-avatar">
+      <div class="avatar-wrap">
+        <img class="avatar-img" id="avatar-img" src="" alt="Avatar">
+        <span class="avatar-hint">📷</span>
+        <input type="file" id="avatar-upload" accept="image/*">
+      </div>
+      <div class="avatar-info">
+        <div class="avatar-name" id="f-name"></div>
+        <div class="avatar-pronouns" id="f-pronouns"></div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="bento-card card-status">
+      <div class="card-label">STATUS<span class="card-timestamp" id="ts-status"></span></div>
+      <div class="status-text"><span class="status-dot"></span><span id="f-status"></span></div>
+    </div>
+
+    <!-- About -->
+    <div class="bento-card card-about">
+      <div class="card-label">ABOUT<span class="card-timestamp" id="ts-about"></span></div>
+      <div class="content-wrap" id="wrap-about">
+        <div class="about-text" id="f-about"></div>
+        <div class="content-fade" id="fade-about"></div>
+      </div>
+      <button class="expand-btn" id="btn-expand-about" onclick="toggleExpand('about')">Show More ▼</button>
+    </div>
+
+    <!-- Quote -->
+    <div class="bento-card card-quote">
+      <div class="card-label">QUOTE</div>
+      <div class="quote-text" id="f-quote"></div>
+    </div>
+
+    <!-- Game Shelf -->
+    <div class="bento-card card-shelf">
+      <div class="card-label">GAMES</div>
+      <div class="content-wrap" id="wrap-shelf">
+        <div class="shelf-list" id="shelf-list"></div>
+        <div class="content-fade" id="fade-shelf"></div>
+      </div>
+      <button class="expand-btn" id="btn-expand-shelf" onclick="toggleExpand('shelf')">Show More ▼</button>
+      <button class="add-btn" id="add-game-btn">+ Add to Shelf</button>
+      <div class="add-form" id="add-game-form">
+        <div class="add-form-inner">
+          <input list="game-suggestions" id="game-name-in" placeholder="Game name (type to search)...">
+          <datalist id="game-suggestions"></datalist>
+          <input id="game-genre-in" placeholder="Genre (e.g. Sandbox, FPS)">
+
+          <div class="add-form-actions">
+            <button class="form-btn form-btn-cancel" id="game-cancel">Cancel</button>
+            <button class="form-btn form-btn-save" id="game-save">Add ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playlist -->
+    <div class="bento-card card-playlist">
+      <div class="card-label">MUSIC</div>
+      
+      <!-- Live Spotify Player -->
+      <div class="live-spotify" id="live-spotify" style="display:none">
+        <img id="live-spotify-img" src="" class="live-spotify-img" alt="Album Art">
+        <div class="live-spotify-info">
+          <div class="live-spotify-label">
+            <i class="fa-brands fa-spotify" style="color:#1DB954"></i> Currently Playing
+            <div class="music-visualizer playing"><div class="music-bar"></div><div class="music-bar"></div><div class="music-bar"></div><div class="music-bar"></div></div>
+          </div>
+          <div class="live-spotify-title" id="live-spotify-title"></div>
+          <div class="live-spotify-artist" id="live-spotify-artist"></div>
+        </div>
+      </div>
+
+      <div class="content-wrap" id="wrap-playlist">
+        <div class="playlist-list" id="playlist-list"></div>
+        <div class="content-fade" id="fade-playlist"></div>
+      </div>
+      <button class="expand-btn" id="btn-expand-playlist" onclick="toggleExpand('playlist')">Show More ▼</button>
+      <button class="add-btn" id="add-song-btn">+ Add to Playlist</button>
+      <div class="add-form" id="add-song-form">
+        <div class="add-form-inner">
+          <div class="spotify-search-wrap">
+            <input id="song-title-in" placeholder="Search songs on Spotify..." autocomplete="off">
+            <div class="spotify-results" id="spotify-results"></div>
+          </div>
+          <input id="song-artist-in" placeholder="Artist" style="display:none">
+          <div class="add-form-actions">
+            <button class="form-btn form-btn-cancel" id="song-cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="bento-card card-links">
+      <div class="card-label">SOCIALS</div>
+      <div class="links-list" id="links-list"></div>
+      <button class="add-btn" id="add-link-btn">+ Add Link</button>
+      <div class="add-form" id="add-link-form">
+        <div class="add-form-inner">
+          <select id="link-platform-in">
+            <option value="">Choose platform...</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Discord">Discord</option>
+            <option value="GitHub">GitHub</option>
+            <option value="Twitter">Twitter / X</option>
+            <option value="YouTube">YouTube</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Twitch">Twitch</option>
+            <option value="Spotify">Spotify</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Reddit">Reddit</option>
+            <option value="Steam">Steam</option>
+            <option value="Custom">Custom Link</option>
+          </select>
+          <input id="link-name-in" placeholder="Display name (optional)" style="display:none">
+          <input id="link-url-in" placeholder="Paste your link URL...">
+          <div class="add-form-actions">
+            <button class="form-btn form-btn-cancel" id="link-cancel">Cancel</button>
+            <button class="form-btn form-btn-save" id="link-save">Add ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vibes/Interests -->
+    <div class="bento-card card-vibes">
+      <div class="card-label">INTERESTS</div>
+      <div class="vibes-list" id="vibes-list"></div>
+      <button class="add-btn" id="add-vibe-btn">+ Add Vibe</button>
+      <div class="add-form" id="add-vibe-form">
+        <div class="add-form-inner">
+          <input id="vibe-name-in" placeholder="Interest or hobby...">
+          <div class="add-form-actions">
+            <button class="form-btn form-btn-cancel" id="vibe-cancel">Cancel</button>
+            <button class="form-btn form-btn-save" id="vibe-save">Add ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="aura-footer">Powered by <span>Aura</span></div>
+
+  <!-- Edit Mode Action Bar -->
+  <div class="edit-fab" id="edit-fab">
+    <button class="fab-btn fab-discard" id="fab-discard">Discard</button>
+    <button class="fab-btn fab-save" id="fab-save">Save Changes</button>
+  </div>
+
+  <!-- Background Panel -->
+  <div class="bg-overlay" id="bg-overlay"></div>
+  <div class="bg-panel" id="bg-panel">
+    <h3>Settings <button class="bg-panel-close" id="bg-close">✕</button></h3>
+    
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <button class="target-btn active" id="target-profile">Profile BG</button>
+      <button class="target-btn" id="target-home">Home BG</button>
+    </div>
+
+    <div class="settings-tabs">
+      <button class="tab-btn active" data-tab="tab-home">Media</button>
+      <button class="tab-btn" data-tab="tab-design">Design</button>
+      <button class="tab-btn" data-tab="tab-spotify">Spotify</button>
+    </div>
+
+    <div class="tab-content active" id="tab-home">
+      <div class="bg-section-label">Background Media</div>
+      <label class="bg-upload-label" for="bg-media-upload">📁 Upload Image / GIF...</label>
+      <input type="file" id="bg-media-upload" accept="image/*">
+      
+      <div class="bg-section-label">Video URL</div>
+      <div class="bg-video-row">
+        <input class="bg-video-input" id="bg-video-url" placeholder="Paste video URL...">
+      </div>
+      <button class="bg-clear-btn" id="bg-clear">✕ Clear Custom Background</button>
+    </div>
+
+    <div class="tab-content" id="tab-design">
+      <div class="bg-section-label">Solid Colors</div>
+      <div class="bg-presets">
+        <div class="bg-preset bg-p-def active" data-bg="default"></div>
+        <div class="bg-preset" style="background:#000" data-bg="black"></div>
+        <div class="bg-preset" style="background:#1a1a2e" data-bg="custom:#1a1a2e"></div>
+        <div class="bg-preset" style="background:#333" data-bg="custom:#333"></div>
+      </div>
+      <div class="bg-section-label">Gradients</div>
+      <div class="bg-presets">
+        <div class="bg-preset bg-p-1" data-bg="gradient-1"></div>
+        <div class="bg-preset bg-p-2" data-bg="gradient-2"></div>
+        <div class="bg-preset bg-p-3" data-bg="gradient-3"></div>
+        <div class="bg-preset bg-p-4" data-bg="gradient-4"></div>
+        <div class="bg-preset bg-p-5" data-bg="gradient-5"></div>
+        <div class="bg-preset bg-p-6" data-bg="gradient-6"></div>
+        <div class="bg-preset bg-p-7" data-bg="gradient-7"></div>
+        <div class="bg-preset bg-p-8" data-bg="gradient-8"></div>
+      </div>
+      <div class="bg-section-label">Custom Color Code</div>
+      <div class="bg-row">
+        <input type="color" id="bg-c1" class="bg-color-in" value="#0f0f1a">
+        <input type="color" id="bg-c2" class="bg-color-in" value="#7c5cfc">
+        <button class="bg-apply" id="bg-apply">Apply</button>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-spotify">
+      <div class="bg-section-label">Spotify API Credentials</div>
+      <p style="font-size:12px;color:#888;margin-bottom:12px">Get these free at <a href="https://developer.spotify.com/dashboard" target="_blank" style="color:var(--accent)">developer.spotify.com</a></p>
+      <input class="spotify-config-input" id="spotify-client-id" placeholder="Client ID">
+      <input class="spotify-config-input" id="spotify-client-secret" placeholder="Client Secret" type="password">
+      <button class="form-btn form-btn-save" id="spotify-save-creds" style="margin-top:8px;width:100%">Save & Connect</button>
+      <div id="spotify-status" style="font-size:12px;margin-top:8px;color:#888"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
